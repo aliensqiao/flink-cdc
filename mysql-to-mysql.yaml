@@ -1,0 +1,28 @@
+source:
+  type: mysql
+  name: MySQL-Multi-Source-amnro
+  hostname: 192.168.1.222
+  port: 3306
+  username: root
+  password: "KbAywB5VAeH8smaCf78z"
+  server-time-zone: Asia/Shanghai
+  tables: wos_activity.\.*,wos_member.\.*,wos_notice.\.*,wos_report.\.*,wos_operator.\.*
+  server-id: 5401-5405
+  scan.incremental.snapshot.chunk.size: 8096
+  scan.snapshot.fetch.size: 1024
+  scan.startup.mode: initial
+  scan.newly-added-table.enabled: true
+  connect.timeout: 60s
+sink:
+  type: mysql-jdbc
+  name: MySQL-Single-Sink-amnro
+  url: "jdbc:mysql://192.168.1.223:3306?useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai"
+  username: root
+  password: "wos_2026@root"
+  sink-database: wos_dev_new
+  sink.buffer-flush.max-rows: 1000
+  sink.buffer-flush.interval: 2000
+
+pipeline:
+  name: multi-source-to-wos_dev_new-amnro
+  parallelism: 2

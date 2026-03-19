@@ -1,0 +1,53 @@
+env:
+  java:
+    opts:
+      all: --add-exports=java.base/sun.net.util=ALL-UNNAMED --add-exports=java.rmi/sun.rmi.registry=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-exports=java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.locks=ALL-UNNAMED
+
+jobmanager:
+  bind-host: 0.0.0.0
+  rpc:
+    address: 192.168.1.213
+    port: 6123
+  memory:
+    process:
+      size: 1600m
+  execution:
+    failover-strategy: region
+
+taskmanager:
+  bind-host: 0.0.0.0
+  host: 192.168.1.213
+  numberOfTaskSlots: 8
+  memory:
+    process:
+      size: 6144m
+
+parallelism:
+  default: 1
+
+#==============================================================================
+# Fault tolerance and checkpointing
+#==============================================================================
+execution:
+  checkpointing:
+    interval: 3min
+    timeout: 15min
+    min-pause: 5s
+    mode: EXACTLY_ONCE
+    tolerable-failed-checkpoints: 10
+    externalized-checkpoint-retention: RETAIN_ON_CANCELLATION
+state:
+  backend:
+    type: rocksdb
+    incremental: true
+  checkpoints:
+    dir: file:///data/flink-2.1/checkpoints
+  savepoints:
+    dir: file:///data/flink-2.1/savepoints
+
+#==============================================================================
+# Rest & web frontend
+#==============================================================================
+rest:
+  address: 192.168.1.213
+  bind-address: 0.0.0.0
