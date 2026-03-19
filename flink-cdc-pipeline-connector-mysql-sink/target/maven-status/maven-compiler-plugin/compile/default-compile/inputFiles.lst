@@ -1,5 +1,0 @@
-/root/flink-src/flink-cdc-pipeline-connector-mysql-sink/src/main/java/org/apache/flink/cdc/connectors/mysql/sink/MySqlDataSink.java
-/root/flink-src/flink-cdc-pipeline-connector-mysql-sink/src/main/java/org/apache/flink/cdc/connectors/mysql/sink/MySqlDataSinkFactory.java
-/root/flink-src/flink-cdc-pipeline-connector-mysql-sink/src/main/java/org/apache/flink/cdc/connectors/mysql/sink/MySqlMetadataApplier.java
-/root/flink-src/flink-cdc-pipeline-connector-mysql-sink/src/main/java/org/apache/flink/cdc/connectors/mysql/sink/MySqlEventWriter.java
-/root/flink-src/flink-cdc-pipeline-connector-mysql-sink/src/main/java/org/apache/flink/cdc/connectors/mysql/sink/MySqlDataSinkOptions.java

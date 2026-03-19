@@ -1,8 +1,0 @@
-org/apache/flink/cdc/connectors/mysql/sink/MySqlMetadataApplier$1.class
-org/apache/flink/cdc/connectors/mysql/sink/MySqlDataSinkOptions.class
-org/apache/flink/cdc/connectors/mysql/sink/MySqlEventWriter$1.class
-org/apache/flink/cdc/connectors/mysql/sink/MySqlEventWriter.class
-org/apache/flink/cdc/connectors/mysql/sink/MySqlDataSink.class
-org/apache/flink/cdc/connectors/mysql/sink/MySqlMetadataApplier.class
-org/apache/flink/cdc/connectors/mysql/sink/MySqlDataSinkFactory.class
-org/apache/flink/cdc/connectors/mysql/sink/MySqlDataSink$1.class
